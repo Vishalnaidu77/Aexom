@@ -5,131 +5,80 @@ import StatGrid from '../components/StatGrid.jsx'
 import { companyProfile } from '../data/company.js'
 
 const HomePage = () => (
-  <div className="page">
-    <section className="hero">
-      <div className="surface hero-card">
+  <div className="portfolio-home">
+    <section className="portfolio-hero">
+      <div className="hero-intro">
         <p className="eyebrow">AEXOM PRIVATE LIMITED</p>
-        <h1 className="hero-title">Beyond Business Solutions.</h1>
-        <p className="hero-copy">{companyProfile.summary}</p>
+        <h1>One partner. <em>Real-world</em> delivery.</h1>
+        <p className="hero-lead">{companyProfile.summary}</p>
         <div className="hero-actions">
-          <Link className="button primary" to="/services/solar">
-            Explore services
-          </Link>
-          <a className="button secondary" href={`mailto:${companyProfile.contact.email}`}>
-            Talk to AEXOM
-          </a>
+          <Link className="button primary" to="/services/solar">Explore our work <span>→</span></Link>
+          <a className="text-link" href={`mailto:${companyProfile.contact.email}`}>Start a conversation <span>↗</span></a>
+        </div>
+        <div className="hero-sectors">
+          {companyProfile.audiences.map((item) => <span key={item}>{item}</span>)}
         </div>
       </div>
 
-      <div className="content-stack">
-        <article className="stat-card surface">
-          <p className="eyebrow">At a Glance</p>
-          <p className="muted" style={{ margin: 0, lineHeight: 1.7 }}>
-            Serving Government, Corporate, Industrial, and PSU sectors with integrated delivery across India.
-          </p>
-        </article>
-        <article className="stat-card surface">
-          <p className="eyebrow">Our Core Values</p>
-          <div className="tag-row">
-            {['Integrity', 'Innovation', 'Quality', 'Partnership', 'Reliability'].map((value) => (
-              <span key={value} className="chip">
-                {value}
-              </span>
-            ))}
-          </div>
-        </article>
+      <div className="hero-media-slot" aria-label="Hero image placeholder">
+        <div className="media-slot-content">
+        </div>
+        <div className="media-corner-note"><strong>Since 2025</strong><span>Built for scale</span></div>
       </div>
     </section>
 
-    <section className="page-section">
+    <section className="portfolio-stats">
+      <p>Built around accountable execution across India.</p>
       <StatGrid items={companyProfile.stats} />
     </section>
 
-    <section className="page-section">
-      <SectionHeading
-        eyebrow="Company Overview"
-        title="Four divisions, one delivery mindset."
-        description="AEXOM combines domain expertise across Solar, Trading, Construction, and Management Services to deliver end-to-end execution for multi-sector clients."
-      />
-      <div className="dual-grid">
-        <article className="info-card surface">
-          <h3>Vision</h3>
-          <p>{companyProfile.vision}</p>
-        </article>
-        <article className="info-card surface">
-          <h3>Mission</h3>
-          <p>{companyProfile.mission}</p>
-        </article>
+    <section className="portfolio-section statement-section">
+      <div className="section-marker"><span>01</span><p>What we do</p></div>
+      <div className="statement-copy">
+        <p className="eyebrow">An integrated approach</p>
+        <h2>Complex work needs more than a vendor.</h2>
+        <p>We combine technical expertise, operational planning, and a practical on-ground presence to help organizations deliver with confidence.</p>
+        <div className="statement-values">
+          {['Integrity', 'Innovation', 'Quality', 'Partnership', 'Reliability'].map((value) => <span key={value}>{value}</span>)}
+        </div>
       </div>
     </section>
 
-    <section className="page-section">
-      <SectionHeading
-        eyebrow="Business Divisions"
-        title="Services built for operational scale."
-        description="Tap any card below to open a dedicated page with the full service overview, strengths, workflow, and client use cases."
-      />
+    <section className="portfolio-section services-section">
+      <SectionHeading eyebrow="Our capabilities" title="Business solutions with a delivery mindset." description="Four specialist divisions, aligned to help your project move from planning to execution and ongoing support." />
       <div className="service-grid">
-        {companyProfile.services.map((service) => (
-          <ServiceCard key={service.slug} service={service} />
-        ))}
+        {companyProfile.services.map((service, index) => <ServiceCard key={service.slug} service={service} number={`0${index + 1}`} />)}
       </div>
     </section>
 
-    <section className="page-section">
-      <SectionHeading
-        eyebrow="Why Choose AEXOM"
-        title="A practical partner for multi-sector delivery."
-        description="The company brief highlights strong project execution, compliance-led processes, and a pan-India operating network."
-      />
-      <div className="dual-grid">
-        <article className="content-card surface">
-          <h3>Key strengths</h3>
-          <ul>
-            {companyProfile.strengths.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
-        <article className="content-card surface">
-          <h3>Audience</h3>
-          <div className="tag-row">
-            {companyProfile.audiences.map((item) => (
-              <span key={item} className="chip">
-                {item}
-              </span>
-            ))}
-          </div>
-          <p style={{ marginTop: '1rem' }}>
-            AEXOM works across government programs, corporate infrastructure needs, industrial development, and PSU procurement environments.
-          </p>
-        </article>
+    <section className="portfolio-section project-feature">
+      <div className="feature-image-slot" aria-label="Project image placeholder">
+        <span className="slot-kicker">Project spotlight</span>
+        <strong>Reserved for your project visual</strong>
+      </div>
+      <div className="feature-copy">
+        <p className="eyebrow">Why AEXOM</p>
+        <h2>Dependable where it matters most.</h2>
+        <ul>
+          {companyProfile.strengths.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <Link className="text-link" to="/services/construction">See our construction capability <span>→</span></Link>
       </div>
     </section>
 
-    <section className="page-section">
-      <SectionHeading
-        eyebrow="Growth Roadmap"
-        title="Expansion with a measured plan."
-        description="The company’s roadmap focuses on new energy, technology adoption, new verticals, and stronger sector partnerships."
-      />
+    <section className="portfolio-section roadmap-section">
+      <SectionHeading eyebrow="Looking ahead" title="A plan for sustained growth." description="Our roadmap stays focused on the sectors, technology, and partnerships that create long-term value." />
       <div className="roadmap-grid">
         {companyProfile.roadmap.map((item) => (
-          <article className="roadmap-card surface" key={item.year}>
-            <p className="roadmap-year">{item.year}</p>
-            <p>{item.detail}</p>
-          </article>
+          <article className="roadmap-card" key={item.year}><p className="roadmap-year">{item.year}</p><p>{item.detail}</p></article>
         ))}
       </div>
     </section>
 
-    <section className="page-section" style={{ paddingBottom: '2rem' }}>
-      <div className="contact-card surface">
-        <p className="eyebrow">Contact</p>
-        <h3>Let’s build together.</h3>
-        <p>{companyProfile.contact.phone}</p>
-        <p>{companyProfile.contact.email}</p>
-      </div>
+    <section className="portfolio-cta">
+      <p className="eyebrow">Let’s build together</p>
+      <h2>Ready when your next project is.</h2>
+      <a className="button light-button" href={`mailto:${companyProfile.contact.email}`}>Talk to AEXOM <span>→</span></a>
     </section>
   </div>
 )

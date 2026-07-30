@@ -25,6 +25,15 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
+      <section className="service-image-slot" aria-label={`${service.title} image placeholder`}>
+        <div>
+          <p className="slot-kicker">Service visual</p>
+          <strong>{service.title} project image</strong>
+          <small>Add a high-quality project, team, or on-site execution image here</small>
+        </div>
+        <span className="service-image-caption">AEXOM / {service.title}</span>
+      </section>
+
       <section className="detail-grid">
         <article className="content-card surface">
           <SectionHeading title="What AEXOM delivers" description="The service scope is organized to support real project and operational delivery." />

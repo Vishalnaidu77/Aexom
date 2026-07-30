@@ -1,17 +1,11 @@
 import { Link } from 'react-router-dom'
 
-const ServiceCard = ({ service }) => (
+const ServiceCard = ({ service, number }) => (
   <Link className="service-card" to={`/services/${service.slug}`}>
-    <span className="service-icon" aria-hidden="true">
-      {service.icon}
-    </span>
+    <div className="service-card-top"><span className="service-number">{number}</span><span className="service-arrow" aria-hidden="true">↗</span></div>
     <h3>{service.title}</h3>
     <p>{service.shortDescription}</p>
-    <ul>
-      {service.capabilities.slice(0, 3).map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
+    <span className="service-read">View capability</span>
   </Link>
 )
 

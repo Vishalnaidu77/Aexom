@@ -122,8 +122,8 @@ export const companyProfile = {
     { year: '2030', detail: 'Position AEXOM as a top-50 integrated solutions company in India.' },
   ],
   contact: {
-    phone: '+91 7000663577',
-    email: 'axionpvtltd@gmail.com',
+    phone: '+91 747115 5229',
+    email: 'aexominfo@gmail.com',
     sectors: 'Government | Corporate | Industrial | PSU',
     operations: 'Pan India',
   },
