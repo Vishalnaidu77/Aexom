@@ -956,3 +956,103 @@ textarea {
         min-height: 260px;
     }
 }
+
+/* Contact Page Styles */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #244b37;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid #c2cdc3;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #183329;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #244b37;
+    box-shadow: 0 0 0 3px rgba(36, 75, 55, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ab0a0;
+}
+
+.submit-button {
+    align-self: flex-start;
+    margin-top: 1rem;
+}
+
+.form-success-message {
+    padding: 3rem 2rem;
+    background: #e6ece3;
+    border: 1px solid #d2ddd2;
+    border-radius: 8px;
+    text-align: center;
+    color: #244b37;
+}
+
+.form-success-message h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.form-success-message p {
+    margin: 0;
+    color: #4b6654;
+}
+
+.contact-detail-item strong {
+    display: block;
+    color: #244b37;
+    font-size: 1.1rem;
+}

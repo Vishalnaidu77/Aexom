@@ -13,7 +13,7 @@ const HomePage = () => (
         <p className="hero-lead">{companyProfile.summary}</p>
         <div className="hero-actions">
           <a className="button primary" href="#capabilities">Explore our work <span>→</span></a>
-          <a className="text-link" href={`mailto:${companyProfile.contact.email}`}>Start a conversation <span>↗</span></a>
+          <Link className="text-link" to="/contact">Start a conversation <span>↗</span></Link>
         </div>
         <div className="hero-sectors">
           {companyProfile.audiences.map((item) => <span key={item}>{item}</span>)}
@@ -76,7 +76,7 @@ const HomePage = () => (
     <section className="portfolio-cta">
       <p className="eyebrow">Let’s build together</p>
       <h2>Ready when your next project is.</h2>
-      <a className="button light-button" href={`mailto:${companyProfile.contact.email}`}>Talk to AEXOM <span>→</span></a>
+      <Link className="button light-button" to="/contact">Talk to AEXOM <span>→</span></Link>
     </section>
   </div>
 )
