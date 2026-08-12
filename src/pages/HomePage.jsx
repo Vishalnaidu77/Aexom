@@ -12,7 +12,7 @@ const HomePage = () => (
         <h1>One partner. <em>Real-world</em> delivery.</h1>
         <p className="hero-lead">{companyProfile.summary}</p>
         <div className="hero-actions">
-          <Link className="button primary" to="/services/solar">Explore our work <span>→</span></Link>
+          <a className="button primary" href="#capabilities">Explore our work <span>→</span></a>
           <a className="text-link" href={`mailto:${companyProfile.contact.email}`}>Start a conversation <span>↗</span></a>
         </div>
         <div className="hero-sectors">
@@ -43,7 +43,7 @@ const HomePage = () => (
       </div>
     </section>
 
-    <section className="portfolio-section services-section">
+    <section id="capabilities" className="portfolio-section services-section">
       <SectionHeading eyebrow="Our capabilities" title="Business solutions with a delivery mindset." description="Five specialist divisions, aligned to help your project move from planning to execution and ongoing support." />
       <div className="service-grid">
         {companyProfile.services.map((service, index) => <ServiceCard key={service.slug} service={service} number={`0${index + 1}`} />)}
