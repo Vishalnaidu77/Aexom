@@ -244,6 +244,21 @@ textarea {
     background: #dce7d9;
 }
 
+.hero-media-slot.has-image,
+.feature-image-slot.has-image {
+    border: none;
+    background: transparent;
+}
+
+.hero-media-slot.has-image img,
+.feature-image-slot.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+}
+
 .hero-media-slot {
     margin: 0 0 0 1rem;
     min-height: 100%;
@@ -257,6 +272,13 @@ textarea {
     aspect-ratio: 1;
     border: 1px solid rgba(54, 101, 67, .22);
     border-radius: 50%;
+}
+
+.hero-media-slot.has-image::before,
+.hero-media-slot.has-image::after,
+.feature-image-slot.has-image::before,
+.feature-image-slot.has-image::after {
+    display: none;
 }
 
 .hero-media-slot::after {
@@ -410,10 +432,10 @@ textarea {
 }
 
 .section-heading {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: end;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
     margin-bottom: 2rem;
 }
 
@@ -430,24 +452,41 @@ textarea {
 
 .service-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: #d5ddd4;
-    border: 1px solid #d5ddd4;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
 }
 
 .service-card {
     display: flex;
     flex-direction: column;
     min-height: 330px;
-    padding: 1.5rem;
+    padding: 0;
     background: #f7f7f2;
-    transition: background .2s, transform .2s;
+    border: 1px solid #d5ddd4;
+    border-radius: 8px;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    overflow: hidden;
+}
+
+.service-card-image img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 2px solid #e54d24;
+}
+
+.service-card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .service-card:hover {
     background: #e0ebdf;
-    transform: translateY(-4px);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
 }
 
 .service-card-top {
@@ -497,6 +536,10 @@ textarea {
     justify-content: flex-end;
     flex-direction: column;
     color: #30583e;
+}
+
+.feature-image-slot.has-image {
+    padding: 0;
 }
 
 .feature-image-slot>* {
@@ -607,6 +650,53 @@ textarea {
     line-height: 1.75;
 }
 
+.feature-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.feature-card {
+    background: #f7f7f2;
+    border: 1px solid #d8dfd6;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 3px solid #e54d24; /* Adding a subtle orange accent to match the PDF */
+}
+
+.feature-card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.feature-card-content h4 {
+    margin: 0 0 0.8rem;
+    color: #244b37;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+}
+
+.feature-card-content p {
+    margin: 0;
+    color: #65746b;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
 .service-image-slot {
     position: relative;
     min-height: 360px;
@@ -621,12 +711,32 @@ textarea {
     text-align: center;
 }
 
+.service-image-slot.has-image {
+    border: none;
+    background: transparent;
+    height: 50vh;
+    max-height: 500px;
+}
+
+.service-image-slot.has-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+}
+
 .service-image-slot::before,
 .service-image-slot::after {
     content: '';
     position: absolute;
     border: 1px solid rgba(54, 101, 67, .19);
     border-radius: 50%;
+}
+
+.service-image-slot.has-image::before,
+.service-image-slot.has-image::after {
+    display: none;
 }
 
 .service-image-slot::before {
@@ -647,6 +757,10 @@ textarea {
     display: grid;
     gap: .35rem;
     padding: 1.5rem;
+}
+
+.service-image-slot.has-image>div {
+    display: none;
 }
 
 .service-image-slot strong {
@@ -676,12 +790,23 @@ textarea {
     background: #e6ece3;
     border: 1px solid #d2ddd2;
     color: #4b6654;
+    padding: 6px 10px;
+}
+
+.step {
+    border-radius: 8px;
+}
+
+.chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .detail-grid,
 .process-grid {
     display: grid;
-    gap: 1rem;
+    gap: 1.5rem;
     margin-top: 1rem;
 }
 

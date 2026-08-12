@@ -25,25 +25,27 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
-      <section className="service-image-slot" aria-label={`${service.title} image placeholder`}>
-        <div>
-          <p className="slot-kicker">Service visual</p>
-          <strong>{service.title} project image</strong>
-          <small>Add a high-quality project, team, or on-site execution image here</small>
-        </div>
+      <section className="service-image-slot has-image" aria-label={`${service.title} image placeholder`}>
+        <img src={`/src/assets/service_${service.slug}.png`} alt={`${service.title} project representation`} />
         <span className="service-image-caption">AEXOM / {service.title}</span>
       </section>
 
-      <section className="detail-grid">
-        <article className="content-card surface">
-          <SectionHeading title="What AEXOM delivers" description="The service scope is organized to support real project and operational delivery." />
-          <ul className="list-block">
-            {service.capabilities.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
+      <section className="page-section" style={{ paddingTop: '4rem' }}>
+        <SectionHeading title="What AEXOM delivers" description="The service scope is organized to support real project and operational delivery." />
+        <div className="feature-cards-grid">
+          {service.capabilities.map((cap) => (
+            <article className="feature-card" key={cap.title}>
+              <img src={`/src/assets/${cap.image}`} alt={cap.title} />
+              <div className="feature-card-content">
+                <h4>{cap.title}</h4>
+                <p>{cap.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
+      <section className="page-section" style={{ marginTop: '4rem' }}>
         <article className="content-card surface">
           <SectionHeading title="Why it matters" description="These are the practical advantages clients get when this division is engaged." />
           <ul className="list-block">
@@ -54,7 +56,7 @@ const ServiceDetailPage = () => {
         </article>
       </section>
 
-      <section className="page-section">
+      <section className="page-section" style={{ marginTop: '4rem' }}>
         <SectionHeading title="Execution workflow" description="A simple view of how the service is typically delivered." />
         <div className="process-grid">
           {service.process.map((step, index) => (
@@ -69,7 +71,7 @@ const ServiceDetailPage = () => {
         </div>
       </section>
 
-      <section className="page-section" style={{ paddingBottom: '2rem' }}>
+      <section className="page-section" style={{ marginTop: '4rem', paddingBottom: '4rem' }}>
         <div className="content-card surface">
           <h3>Client fit</h3>
           <p>

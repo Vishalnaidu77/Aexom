@@ -8,7 +8,7 @@ export const companyProfile = {
   mission:
     'To deliver high-quality, reliable, and innovation-driven business solutions that create long-term value for clients, stakeholders, and communities.',
   stats: [
-    { value: '4', label: 'core business divisions' },
+    { value: '5', label: 'core business divisions' },
     { value: 'Pan India', label: 'operations and mobilization' },
     { value: '48-72h', label: 'rapid site mobilization window' },
     { value: '2025-30', label: 'growth roadmap horizon' },
@@ -19,8 +19,42 @@ export const companyProfile = {
     'Transparent processes with quality assurance at every stage',
     'Agile operations enabling rapid deployment and scalability',
   ],
-  audiences: ['Government', 'Corporate', 'Industrial', 'PSU'],
+  audiences: ['Government', 'Corporate', 'Industrial', 'PSU', 'Education'],
   services: [
+    {
+      slug: 'education',
+      title: 'Educational Infrastructure',
+      shortDescription:
+        'Building future-ready learning ecosystems with smart classrooms, laboratories, and modern educational infrastructure.',
+      icon: '🏫',
+      overview:
+        'AEXOM delivers comprehensive educational infrastructure solutions from planning to execution, ensuring world-class learning environments across schools, colleges, universities, and ITIs.',
+      capabilities: [
+        {
+          title: 'Virtual Experiments',
+          description: 'Hands-on learning without physical constraints. Students can safely explore chemical reactions, biological processes, and engineering concepts through realistic virtual simulations.',
+          image: 'edu_cap_1.png'
+        },
+        {
+          title: 'Safety Training Programs',
+          description: 'Risk-free training for medical procedures and industrial safety protocols. Students practice in simulated environments that mirror real workplace conditions.',
+          image: 'edu_cap_2.png'
+        },
+        {
+          title: 'Engineering Simulations',
+          description: 'Complex engineering scenarios made accessible. Build bridges, design circuits, and test prototypes in virtual environments before real-world implementation.',
+          image: 'edu_cap_3.png'
+        }
+      ],
+      highlights: [
+        'Solutions aligned with NEP 2020 & Skill India',
+        'Immersive and experiential learning environments',
+        'Comprehensive furniture and ergonomic setups',
+        'End-to-end turnkey delivery with training and support',
+      ],
+      process: ['Requirement & Survey', 'Design & Planning', 'Procurement & Install', 'Training & Support'],
+      sectors: ['Schools', 'Colleges', 'Universities', 'Skill Centers', 'ITIs'],
+    },
     {
       slug: 'solar',
       title: 'Solar Solutions',
@@ -30,10 +64,21 @@ export const companyProfile = {
       overview:
         'AEXOM’s Solar Division delivers end-to-end renewable energy solutions across India, covering project design, procurement, installation, commissioning, and long-term maintenance.',
       capabilities: [
-        'Land-based solar utility and industrial scale projects',
-        'Floating solar installations for water bodies',
-        'Rooftop solar for commercial and industrial clients',
-        'Off-grid systems for remote area solutions',
+        {
+          title: 'Utility Scale Projects',
+          description: 'Land-based solar utility and industrial scale projects delivered with end-to-end turnkey engineering.',
+          image: 'solar_cap_1.png'
+        },
+        {
+          title: 'Floating Solar',
+          description: 'Floating solar installations for water bodies, maximizing land use and improving panel efficiency.',
+          image: 'solar_cap_2.png'
+        },
+        {
+          title: 'Maintenance & AMC',
+          description: 'Comprehensive AMC, remote monitoring, and performance optimization support for commercial systems.',
+          image: 'solar_cap_3.png'
+        }
       ],
       highlights: [
         'Turnkey delivery from survey to commissioning',
@@ -53,10 +98,21 @@ export const companyProfile = {
       overview:
         'The Trading Division bridges manufacturers and end-users through efficient supply chain management, strong vendor relationships, and dependable logistics support.',
       capabilities: [
-        'IT products including hardware, networking, and infrastructure',
-        'FMCG distribution with documentation support',
-        'Agricultural inputs such as pesticides, seeds, and fertilizers',
-        'Government and institutional supply with tender compliance',
+        {
+          title: 'IT Infrastructure',
+          description: 'IT products including hardware, networking, and infrastructure procurement for large institutions.',
+          image: 'trading_cap_1.png'
+        },
+        {
+          title: 'FMCG Distribution',
+          description: 'Pan-India FMCG distribution with strict documentation support and cold chain capabilities where required.',
+          image: 'service_trading.png'
+        },
+        {
+          title: 'Agricultural Logistics',
+          description: 'Agricultural inputs such as pesticides, seeds, and fertilizers distributed through reliable logistics networks.',
+          image: 'hero.png'
+        }
       ],
       highlights: [
         'Pan-India distribution network with reliable logistics partners',
@@ -76,10 +132,21 @@ export const companyProfile = {
       overview:
         'AEXOM’s Construction Division manages complex projects from foundation to finishing, supporting industrial, commercial, and infrastructure development work.',
       capabilities: [
-        'Industrial construction for factories, warehouses, and sheds',
-        'Infrastructure works including roads, drainage, and fencing',
-        'Commercial projects for offices, institutions, and facilities',
-        'Civil works including RCC structures, PEB structures, and renovation',
+        {
+          title: 'Industrial Construction',
+          description: 'Industrial construction for factories, warehouses, and sheds built to strict IS code compliance.',
+          image: 'service_construction.png'
+        },
+        {
+          title: 'Infrastructure Works',
+          description: 'Heavy infrastructure works including roads, drainage, fencing, and large-scale civil engineering.',
+          image: 'edu_infrastructure.png'
+        },
+        {
+          title: 'Commercial Projects',
+          description: 'Commercial projects for offices, institutions, and facilities delivered on-time through milestone-driven execution.',
+          image: 'service_management.png'
+        }
       ],
       highlights: [
         'IS code compliant construction with quality material sourcing',
@@ -99,10 +166,21 @@ export const companyProfile = {
       overview:
         'The Management Services Division helps organizations focus on core business while AEXOM manages operational complexity through structured, dependable support functions.',
       capabilities: [
-        'HR services covering staffing, payroll, and compliance',
-        'Financial management including accounts, audit, and advisory',
-        'Transportation, fleet management, and route planning',
-        'Facility management, housekeeping, security, and maintenance',
+        {
+          title: 'HR & Staffing',
+          description: 'HR services covering staffing, payroll, permanent recruitment, and comprehensive labour law compliance.',
+          image: 'service_management.png'
+        },
+        {
+          title: 'Facility Management',
+          description: 'Facility management, housekeeping, security, and maintenance ensuring smooth daily operations.',
+          image: 'edu_infrastructure.png'
+        },
+        {
+          title: 'Fleet & Logistics',
+          description: 'Transportation, fleet management, and GPS-tracked logistics coordination for corporate requirements.',
+          image: 'service_trading.png'
+        }
       ],
       highlights: [
         'Contract staffing and permanent recruitment services',

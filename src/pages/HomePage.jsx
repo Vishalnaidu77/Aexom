@@ -20,9 +20,8 @@ const HomePage = () => (
         </div>
       </div>
 
-      <div className="hero-media-slot" aria-label="Hero image placeholder">
-        <div className="media-slot-content">
-        </div>
+      <div className="hero-media-slot has-image" aria-label="Hero image visual">
+        <img src="/src/assets/solar_cap_1.png" alt="AEXOM hero visual" />
         <div className="media-corner-note"><strong>Since 2025</strong><span>Built for scale</span></div>
       </div>
     </section>
@@ -45,16 +44,15 @@ const HomePage = () => (
     </section>
 
     <section className="portfolio-section services-section">
-      <SectionHeading eyebrow="Our capabilities" title="Business solutions with a delivery mindset." description="Four specialist divisions, aligned to help your project move from planning to execution and ongoing support." />
+      <SectionHeading eyebrow="Our capabilities" title="Business solutions with a delivery mindset." description="Five specialist divisions, aligned to help your project move from planning to execution and ongoing support." />
       <div className="service-grid">
         {companyProfile.services.map((service, index) => <ServiceCard key={service.slug} service={service} number={`0${index + 1}`} />)}
       </div>
     </section>
 
     <section className="portfolio-section project-feature">
-      <div className="feature-image-slot" aria-label="Project image placeholder">
-        <span className="slot-kicker">Project spotlight</span>
-        <strong>Reserved for your project visual</strong>
+      <div className="feature-image-slot has-image" aria-label="Educational Infrastructure visual">
+        <img src="/src/assets/edu_infrastructure.png" alt="Modern Educational Building" />
       </div>
       <div className="feature-copy">
         <p className="eyebrow">Why AEXOM</p>
@@ -62,7 +60,7 @@ const HomePage = () => (
         <ul>
           {companyProfile.strengths.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        <Link className="text-link" to="/services/construction">See our construction capability <span>→</span></Link>
+        <Link className="text-link" to="/services/education">Explore Educational Infrastructure <span>→</span></Link>
       </div>
     </section>
 
