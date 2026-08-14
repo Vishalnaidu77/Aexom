@@ -25,6 +25,7 @@ const Layout = () => {
                 {service.title}
               </NavLink>
             ))}
+            <NavLink to="/contact">Contact</NavLink>
           </nav>
         </div>
       </header>
