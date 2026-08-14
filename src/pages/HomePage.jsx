@@ -21,7 +21,7 @@ const HomePage = () => (
       </div>
 
       <div className="hero-media-slot has-image" aria-label="Hero image visual">
-        <img src="/src/assets/solar_cap_1.png" alt="AEXOM hero visual" />
+        <img src="/assets/solar_cap_1.png" alt="AEXOM hero visual" />
         <div className="media-corner-note"><strong>Since 2025</strong><span>Built for scale</span></div>
       </div>
     </section>
@@ -52,7 +52,7 @@ const HomePage = () => (
 
     <section className="portfolio-section project-feature">
       <div className="feature-image-slot has-image" aria-label="Educational Infrastructure visual">
-        <img src="/src/assets/edu_infrastructure.png" alt="Modern Educational Building" />
+        <img src="/assets/edu_infrastructure.png" alt="Modern Educational Building" />
       </div>
       <div className="feature-copy">
         <p className="eyebrow">Why AEXOM</p>

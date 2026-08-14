@@ -26,7 +26,7 @@ const ServiceDetailPage = () => {
       </section>
 
       <section className="service-image-slot has-image" aria-label={`${service.title} image placeholder`}>
-        <img src={`/src/assets/service_${service.slug}.png`} alt={`${service.title} project representation`} />
+        <img src={`/assets/service_${service.slug}.png`} alt={`${service.title} project representation`} />
         <span className="service-image-caption">AEXOM / {service.title}</span>
       </section>
 
@@ -35,7 +35,7 @@ const ServiceDetailPage = () => {
         <div className="feature-cards-grid">
           {service.capabilities.map((cap) => (
             <article className="feature-card" key={cap.title}>
-              <img src={`/src/assets/${cap.image}`} alt={cap.title} />
+              <img src={`/assets/${cap.image}`} alt={cap.title} />
               <div className="feature-card-content">
                 <h4>{cap.title}</h4>
                 <p>{cap.description}</p>
