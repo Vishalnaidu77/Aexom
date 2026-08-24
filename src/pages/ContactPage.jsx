@@ -12,22 +12,42 @@ const ContactPage = () => {
   })
 
   const [submitted, setSubmitted] = useState(false)
-
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
+    if (errorMessage) setErrorMessage('')
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setErrorMessage('')
     
-    try {
-      // Replace this URL with your actual SheetDB API URL
-      const SHEETDB_URL = 'https://sheetdb.io/api/v1/YOUR_API_ID'
+    // Resolve SheetDB API URL from environment variable or fallback configuration
+    const sheetDbApiId = import.meta.env.VITE_SHEETDB_API_ID
+    const sheetDbUrlEnv = import.meta.env.VITE_SHEETDB_URL
 
+    let SHEETDB_URL = sheetDbUrlEnv
+    if (!SHEETDB_URL && sheetDbApiId) {
+      SHEETDB_URL = `https://sheetdb.io/api/v1/${sheetDbApiId}`
+    }
+    if (!SHEETDB_URL) {
+      // Default fallback placeholder - replace 'YOUR_API_ID' with actual SheetDB API ID
+      SHEETDB_URL = 'https://sheetdb.io/api/v1/YOUR_API_ID'
+    }
+
+    if (SHEETDB_URL.includes('YOUR_API_ID')) {
+      setErrorMessage(
+        'SheetDB API is not configured yet. Please create a .env file and set VITE_SHEETDB_API_ID or VITE_SHEETDB_URL with your SheetDB API ID or URL.'
+      )
+      setIsSubmitting(false)
+      return
+    }
+
+    try {
       const response = await fetch(SHEETDB_URL, {
         method: 'POST',
         headers: {
@@ -39,10 +59,10 @@ const ContactPage = () => {
             {
               Name: formData.name,
               Email: formData.email,
-              Phone: formData.phone,
+              Phone: formData.phone || 'N/A',
               Service: formData.service,
               Message: formData.message,
-              Date: new Date().toLocaleDateString()
+              Date: new Date().toLocaleString()
             }
           ]
         })
@@ -52,15 +72,16 @@ const ContactPage = () => {
         setSubmitted(true)
         setFormData({ name: '', email: '', phone: '', service: '', message: '' })
         
-        // Reset success message after 4 seconds
-        setTimeout(() => setSubmitted(false), 4000)
+        // Reset success notification state after 5 seconds
+        setTimeout(() => setSubmitted(false), 5000)
       } else {
-        console.error('Error submitting form')
-        alert('There was a problem submitting your request. Please try again.')
+        const errorData = await response.json().catch(() => ({}))
+        console.error('SheetDB error response:', errorData)
+        setErrorMessage('Failed to send message. Please verify your SheetDB API URL and permissions.')
       }
     } catch (error) {
-      console.error('Error:', error)
-      alert('Network error. Please try again later.')
+      console.error('Network error during form submission:', error)
+      setErrorMessage('Network error occurred. Please check your connection and try again.')
     } finally {
       setIsSubmitting(false)
     }
@@ -78,20 +99,26 @@ const ContactPage = () => {
         <div className="contact-form-container content-card surface">
           <SectionHeading title="Send us a message" description="Fill out the form below and our team will get back to you shortly." />
           
+          {errorMessage && (
+            <div className="form-error-message">
+              <strong>Configuration Notice:</strong> {errorMessage}
+            </div>
+          )}
+
           {submitted ? (
             <div className="form-success-message">
               <h3>Thank you for reaching out!</h3>
-              <p>We've received your message and will be in touch soon.</p>
+              <p>We've received your message and saved your request to our sheet. We will be in touch soon.</p>
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">
                 <div className="form-group">
-                  <label htmlFor="name">Full Name</label>
+                  <label htmlFor="name">Full Name *</label>
                   <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required placeholder="Jane Doe" />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="email">Email Address</label>
+                  <label htmlFor="email">Email Address *</label>
                   <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required placeholder="jane@example.com" />
                 </div>
               </div>
@@ -102,7 +129,7 @@ const ContactPage = () => {
                   <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="service">Interested Service</label>
+                  <label htmlFor="service">Interested Service *</label>
                   <select id="service" name="service" value={formData.service} onChange={handleChange} required>
                     <option value="" disabled>Select a division</option>
                     {companyProfile.services.map((service) => (
@@ -114,7 +141,7 @@ const ContactPage = () => {
               </div>
 
               <div className="form-group">
-                <label htmlFor="message">Your Message</label>
+                <label htmlFor="message">Your Message *</label>
                 <textarea id="message" name="message" value={formData.message} onChange={handleChange} required placeholder="Tell us about your project or requirements..." rows="5"></textarea>
               </div>
 

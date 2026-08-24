@@ -228,6 +228,7 @@ textarea {
     display: inline-flex;
     align-items: center;
     gap: .65rem;
+    cursor: pointer;
     padding: .9rem 1.15rem;
     border: 1px solid transparent;
     border-radius: 4px;
@@ -1093,6 +1094,17 @@ textarea {
 .form-success-message p {
     margin: 0;
     color: #4b6654;
+}
+
+.form-error-message {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    background: #fdf2f2;
+    border: 1px solid #f8b4b4;
+    border-radius: 6px;
+    color: #9b1c1c;
+    font-size: 0.88rem;
+    line-height: 1.5;
 }
 
 .contact-detail-item strong {
