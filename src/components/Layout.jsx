@@ -14,10 +14,13 @@ const Layout = () => {
     <div className="site-shell">
       <header className="page">
         <div className="topbar">
-          <div className="brand">
-            <strong>{companyProfile.name}</strong>
-            <span className="muted">{companyProfile.tagline}</span>
-          </div>
+          <NavLink to="/" className="brand">
+            <img src="/src/assets/logo.png" alt="AEXOM Logo" className="brand-logo" />
+            <div className="brand-text">
+              <strong>{companyProfile.name}</strong>
+              <span className="muted">{companyProfile.tagline}</span>
+            </div>
+          </NavLink>
           <nav className="nav" aria-label="Primary navigation">
             <NavLink to="/">Home</NavLink>
             {companyProfile.services.map((service) => (
@@ -25,6 +28,7 @@ const Layout = () => {
                 {service.title}
               </NavLink>
             ))}
+            <NavLink to="/contact">Contact</NavLink>
           </nav>
         </div>
       </header>

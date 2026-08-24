@@ -3,9 +3,12 @@ import { companyProfile } from '../data/company.js'
 const Footer = () => (
   <footer className="footer">
     <div className="page footer-inner">
-      <div>
-        <strong>{companyProfile.name}</strong>
-        <p>{companyProfile.tagline}</p>
+      <div className="footer-brand">
+        <img src="/src/assets/logo.png" alt="AEXOM Logo" className="footer-logo" />
+        <div className='company-tag'>
+          <strong>{companyProfile.name}</strong>
+          <span>{companyProfile.tagline}</span>
+        </div>
       </div>
       <div>
         <p>{companyProfile.contact.phone}</p>

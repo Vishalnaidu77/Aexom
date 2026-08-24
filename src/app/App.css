@@ -47,6 +47,11 @@ textarea {
     overflow: hidden;
 }
 
+.company-tag{
+    display: flex;
+    flex-direction: column;
+}
+
 .page,
 .portfolio-home {
     width: min(1180px, calc(100% - 3rem));
@@ -63,14 +68,53 @@ textarea {
 }
 
 .brand {
-    display: grid;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #244b37;
+    filter: hue-rotate(-75deg) contrast(1.05);
+    box-shadow: 0 2px 8px rgba(36, 75, 55, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand:hover .brand-logo {
+    transform: scale(1.04);
+    box-shadow: 0 4px 12px rgba(36, 75, 55, 0.25);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
     gap: 0.1rem;
 }
 
 .brand strong {
     color: #17392a;
-    font-size: 0.9rem;
-    letter-spacing: 0.12em;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.footer-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #4b6654;
+    filter: hue-rotate(-75deg) contrast(1.05);
 }
 
 .muted {
