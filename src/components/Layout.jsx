@@ -15,7 +15,7 @@ const Layout = () => {
       <header className="page">
         <div className="topbar">
           <NavLink to="/" className="brand">
-            <img src="/src/assets/logo.png" alt="AEXOM Logo" className="brand-logo" />
+            <img src="/assets/logo.png" alt="AEXOM Logo" className="brand-logo" />
             <div className="brand-text">
               <strong>{companyProfile.name}</strong>
               <span className="muted">{companyProfile.tagline}</span>

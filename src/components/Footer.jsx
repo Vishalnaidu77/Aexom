@@ -4,7 +4,7 @@ const Footer = () => (
   <footer className="footer">
     <div className="page footer-inner">
       <div className="footer-brand">
-        <img src="/src/assets/logo.png" alt="AEXOM Logo" className="footer-logo" />
+        <img src="/assets/logo.png" alt="AEXOM Logo" className="footer-logo" />
         <div className='company-tag'>
           <strong>{companyProfile.name}</strong>
           <span>{companyProfile.tagline}</span>
